@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+// ifpdf.app was once the one page of ifPDF Engine; that page now lives at engine.ifpdf.app.
+// A link to one of its sections (ifpdf.app/#download and the like) goes on to the same
+// section there. GitHub Pages has no server-side redirects, so this is done here.
+(function () {
+  var engine = ["main", "title", "what-it-does", "what-it-does-title", "principles",
+    "principles-title", "first-commands", "first-commands-title", "download",
+    "download-title", "nightly", "documentation", "documentation-title", "license"];
+  function go() {
+    var id = location.hash.slice(1);
+    if (engine.indexOf(id) >= 0) location.replace("https://engine.ifpdf.app/#" + id);
+  }
+  go();
+  addEventListener("hashchange", go);
+})();
+</script>
+<title>ifPDF: tools for production PDF</title>
+<meta name="description" content="ifPDF is a family of tools for the PDF files that go to press, built around an open prepress engine: ifPDF View and ifPDF Engine.">
+<meta name="theme-color" content="#F2F1EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#29203F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="brand/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/github/avatar-square.png">
+<link rel="canonical" href="https://ifpdf.app/">
+<meta property="og:title" content="ifPDF">
+<meta property="og:description" content="Tools for production PDF, built around an open prepress engine.">
+<meta property="og:url" content="https://ifpdf.app/">
+<meta property="og:image" content="https://ifpdf.app/brand/social/family-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The ifPDF logo">
+<link rel="stylesheet" href="shared/family.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="wrap top">
+<a class="home" href="./">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="brand/lockup/lockup-dark.svg">
+<img src="brand/lockup/lockup.svg" alt="ifPDF home" width="222" height="74">
+</picture>
+</a>
+<nav class="switcher" aria-label="Products">
+<ul>
+<li><a class="soon" href="#view">View</a></li>
+<li><a href="https://engine.ifpdf.app/">Engine</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="content">
+<section class="wrap hero" aria-labelledby="family-title">
+<h1 id="family-title">Tools for production PDF</h1>
+<p class="lede">ifPDF is a family of tools for the PDF files that go to press, built around an open prepress engine.</p>
+</section>
+
+<section class="wrap products" aria-labelledby="products-title">
+<h2 id="products-title" class="vh">Products</h2>
+<ul class="cards">
+
+<li class="card soon" id="view">
+<div class="head">
+<span class="tag">Free · Open source</span>
+<span class="state soon">In development</span>
+</div>
+<h3>ifPDF View</h3>
+<p>A viewer of production PDF for print, with quality control: separations, total ink coverage, densities, measuring and compare. Built on ifPDF Engine.</p>
+<p class="meta">AGPL-3.0 · macOS, Windows and Linux</p>
+</li>
+
+<li class="card" id="engine">
+<div class="head">
+<span class="tag">Open source</span>
+<span class="state">Available</span>
+</div>
+<h3>ifPDF Engine</h3>
+<p>The open prepress engine under the family: separations, document facts and page editing on native PDF, with a Ghostscript-compatible command line and a Rust library.</p>
+<p class="meta">Apache-2.0 · macOS, Windows and Linux</p>
+<div class="actions">
+<a class="button" href="https://engine.ifpdf.app/">Go to ifPDF Engine</a>
+<a class="button quiet" href="https://engine.ifpdf.app/#download"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Download</a>
+<a href="https://github.com/fisyuk/if-pdf-engine">GitHub</a>
+</div>
+</li>
+
+</ul>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<div class="cols">
+<div>
+<p class="brand"><img src="brand/lockup/lockup-dark.svg" alt="ifPDF" width="111" height="37"></p>
+<p>Made by Ilya Fisyuk · <a href="https://fisyuk.com/">fisyuk.com</a></p>
+</div>
+<nav aria-label="All products">
+<ul>
+<li><a href="#view">ifPDF View</a></li>
+<li><a href="https://engine.ifpdf.app/">ifPDF Engine</a></li>
+</ul>
+</nav>
+</div>
+<div class="fine">
+<p>The logo files in <code>brand/</code> are © 2026 Fisyuk Ilya, all rights reserved, and may be used unchanged to refer to ifPDF.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

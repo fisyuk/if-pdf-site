@@ -1,0 +1,313 @@
+/*
+  The shared look of the ifPDF sites: the family page at ifpdf.app and, by agreement, the
+  product sites on their subdomains (see README.md, "The shared look").
+
+  The page is a proof sheet: brand colors from the logo (docs/brand), DIN for headings
+  (DIN Alternate on macOS, Bahnschrift on Windows), the system face for text. One square
+  stands for a product's state, like the dot over the i: filled in the spot color when the
+  product is out, an outline while it is still coming.
+*/
+:root {
+  color-scheme: light dark;
+  --paper: #F2F1EE;
+  --raise: #FAF9F7;
+  --head: #2B2045;
+  --text: #372557;
+  --muted: #5B516F;
+  --line: rgb(55 37 87 / 0.16);
+  --line-strong: rgb(55 37 87 / 0.32);
+  --spot: #779A24;
+  --btn: #372557;
+  --btn-hover: #2B2045;
+  --btn-text: #FFFFFF;
+  --band: #2B2045;
+  --band-head: #FFFFFF;
+  --band-text: #E2D8F5;
+  --band-spot: #CFFA79;
+  --focus: #372557;
+
+  --display: "DIN Alternate", "Bahnschrift", "DIN 2014", "D-DIN", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(4rem, 9vw, 7rem);
+  --radius: 0.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #29203F;
+    --raise: #30264A;
+    --head: #FFFFFF;
+    --text: #EEE3FF;
+    --muted: #B8ADCF;
+    --line: rgb(238 227 255 / 0.14);
+    --line-strong: rgb(238 227 255 / 0.30);
+    --spot: #CFFA79;
+    --btn: #CFFA79;
+    --btn-hover: #DDFC9C;
+    --btn-text: #1F1830;
+    --band: #211933;
+    --band-text: #DCD1F0;
+    --focus: #CFFA79;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+::selection { background: #CFFA79; color: #1F1830; }
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--head);
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+p { margin: 0; }
+p + p { margin-top: 0.9em; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--spot);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+code { font-family: var(--mono); font-size: 0.875em; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus-visible { top: 0.75rem; }
+
+/* Header: the logo goes home to ifpdf.app, the switcher names every product the family
+   shows; the current product carries aria-current. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+.top .home { display: block; border-radius: 6px; }
+.top .home img { width: auto; height: 2.5rem; }
+.switcher ul { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.switcher a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.switcher a:hover { background: var(--line); }
+.switcher a[aria-current="page"] { background: var(--line); color: var(--head); }
+
+/* The square of a product's state */
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.state::before, .switcher a::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--spot);
+}
+.state.soon::before, .switcher a.soon::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem); }
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 1.7rem + 4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.lede {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.facts li { display: flex; align-items: center; gap: 0.55rem; }
+.facts li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--spot);
+}
+
+/* Products: one card each, in the order of the switcher */
+.products {
+  padding-block: 0 var(--section);
+}
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--spot);
+  border-radius: var(--radius);
+  background: var(--raise);
+}
+.card.soon { border-top-color: var(--line-strong); background: transparent; }
+.card .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; }
+.card h3 { font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem); }
+.card .tag {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.card p { max-width: 34rem; }
+.card .meta { color: var(--muted); font-size: 0.9375rem; }
+.card .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--btn);
+  border-radius: 0.6rem;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.button:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+.button.quiet { background: transparent; border-color: var(--line-strong); color: var(--text); }
+.button.quiet:hover { border-color: var(--text); }
+.button svg { flex: none; width: 1.1rem; height: 1.1rem; }
+
+/* Footer */
+.foot {
+  padding-block: 3rem 3.5rem;
+  background: var(--band);
+  color: var(--band-text);
+  font-size: 0.9375rem;
+}
+.foot a { text-decoration-color: var(--band-spot); }
+.foot .cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+}
+.foot .brand img { width: auto; height: 2.25rem; }
+.foot .brand {
+  color: var(--band-head);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.foot .brand + p { margin-top: 0.4rem; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+.foot .fine {
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(238 227 255 / 0.18);
+  color: var(--band-text);
+  font-size: 0.8125rem;
+  opacity: 0.85;
+}
+
+/* The page that was not found */
+.lost { padding-block: clamp(3rem, 8vw, 6rem) var(--section); }
+.lost h1 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.5rem); }
+.lost p { max-width: 36rem; margin-top: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot .cols { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .skip, .switcher { display: none; }
+  .foot { background: none; color: inherit; }
+}
