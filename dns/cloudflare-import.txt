@@ -1,0 +1,6 @@
+; Records to add to the zone ifpdf.app at Cloudflare (DNS -> Records -> Import).
+; Only the records the zone does not hold yet: the apex A and AAAA and www are already there.
+; Every record that points to GitHub Pages stays DNS only (cf-proxied:false), so that
+; GitHub can check it and issue the certificate. TTL 1 is Cloudflare's "Auto".
+engine.ifpdf.app.	1	IN	CNAME	fisyuk.github.io. ; cf_tags=cf-proxied:false
+view.ifpdf.app.	1	IN	CNAME	fisyuk.github.io. ; cf_tags=cf-proxied:false

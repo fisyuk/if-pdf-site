@@ -60,11 +60,17 @@ DNS for `ifpdf.app` is at Cloudflare. Every record that points to GitHub Pages i
 | `AAAA` | `ifpdf.app` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
 | `CNAME` | `www` | `fisyuk.github.io` |
 | `CNAME` | `engine` | `fisyuk.github.io` |
+| `CNAME` | `view` | `fisyuk.github.io` |
+
+[`dns/cloudflare-import.txt`](dns/cloudflare-import.txt) holds the subdomain records as a
+file for Cloudflare's import (DNS → Records → Import), DNS only.
 
 A new product subdomain is one more `CNAME` to `fisyuk.github.io` (never to the repository's
-name), added when its site is ready, together with the custom domain in that repository's
-Pages settings. No wildcard records: GitHub warns that they invite domain takeovers.
-`ifpdf.app` is verified for the account `fisyuk`, which covers its subdomains.
+name), together with the custom domain in that repository's Pages settings. No wildcard
+records: GitHub warns that they invite domain takeovers. `ifpdf.app` is verified for the
+account `fisyuk`, which covers its immediate subdomains, so a subdomain record may wait for
+its site: until then GitHub answers it with its own 404 page, and no other account can
+claim it.
 
 One domain belongs to one Pages site at a time. To move a domain from one repository to
 another, remove it in the first repository's Pages settings, then set it in the second;
