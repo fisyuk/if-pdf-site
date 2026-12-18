@@ -9,7 +9,7 @@ ifPDF product and leads to each product's own site.
 |---|---|---|---|
 | `ifpdf.app` (and `www.ifpdf.app`, which GitHub Pages redirects to it) | the family page: one card per product, the header with the product switcher, the footer | this repository, `docs/` | this repository |
 | `engine.ifpdf.app` | the site of ifPDF Engine | [fisyuk/if-pdf-engine](https://github.com/fisyuk/if-pdf-engine), branch `gh-pages` | ifPDF Engine |
-| `view.ifpdf.app` | the site of ifPDF View, once View is out | View's public repository | ifPDF View |
+| `view.ifpdf.app` | the site of ifPDF View, once View is out | the repository of View's site | ifPDF View |
 | other `*.ifpdf.app` | a product's site, only when its owner publishes it | that product's repository | that product |
 
 This repository owns the root and the shared look. Each product owns its subdomain: its
